@@ -2,8 +2,8 @@
 
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
-Tested up to: 6.6  
-Stable tag: 1.0  
+Tested up to: 6.7  
+Stable tag: 1.1  
 Requires at least: 6.0  
 Requires PHP: 7.4  
 License: GPLv2 or later  
@@ -15,7 +15,7 @@ Respect the DSGVO / GDPR when you use Leaflet Map and Extensions for Leaflet Map
 ### GDPR
 
 According to the GDPR, the user must actively agree if content is to be loaded from third-party servers.  
-The Wordpress plugins <a href="https://wordpress.org/plugins/leaflet-map/">Leaflet Map</a> and <a href="https://wordpress.org/plugins/extensions-leaflet-map/">Extensions for Leaflet Map</a> are loading content from the defined tile servers as well as unpkg.com.  
+The WordPress plugins <a href="https://wordpress.org/plugins/leaflet-map/">Leaflet Map</a> and <a href="https://wordpress.org/plugins/extensions-leaflet-map/">Extensions for Leaflet Map</a> are loading content from the defined tile servers as well as unpkg.com.  
 This plugin requests the user's permission to load the maps.  
 You can customize the text and use it on your own responsibility.
 
@@ -41,6 +41,8 @@ The plugin supports <a href="https://wordpress.org/plugins/theme-translation-for
 
 ## Changelog
 
-###  1.0 / 240916
+###  1.1 / 241115
 
-* Initial commit
+* Plugin Checks
+* textdomain
+* WordPress 6.7
