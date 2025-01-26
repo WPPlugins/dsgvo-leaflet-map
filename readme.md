@@ -3,7 +3,7 @@
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
 Tested up to: 6.7  
-Stable tag: 1.1  
+Stable tag: 2.0  
 Requires at least: 6.0  
 Requires PHP: 7.4  
 License: GPLv2 or later  
@@ -20,6 +20,10 @@ This plugin requests the user's permission to load the maps.
 You can customize the text and use it on your own responsibility.
 
 The plugin supports <a href="https://wordpress.org/plugins/theme-translation-for-polylang/">Theme and plugin translation for Polylang (TTfP)</a>.
+
+## Documentation
+
+Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="https://leafext.de/en/doku/dsgvo/">English</a> and an <a href="https://leafext.de/extra/dsgvo-example/">example</a>.
 
 ## Screenshots
 
@@ -41,8 +45,11 @@ The plugin supports <a href="https://wordpress.org/plugins/theme-translation-for
 
 ## Changelog
 
-###  1.1 / 241115
+### 2.0 / 250125
 
-* Plugin Checks
-* textdomain
-* WordPress 6.7
+* interpreting frontend / backend (Elementor)
+* new shortcode leafext-cookie
+
+### Previous
+
+[Changelog](https://github.com/hupe13/extensions-leaflet-map-dsgvo/blob/main/changes.md)

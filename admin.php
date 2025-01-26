@@ -1,6 +1,6 @@
 <?php
 /**
- *  Admin DSGVO for Leaflet Map and its Extensions
+ *  Admin DSGVO snippet for Leaflet Map and its Extensions
  *
  * @package DSGVO snippet for Leaflet Map and its Extensions
  **/
@@ -133,11 +133,31 @@ function leafext_validate_dsgvo( $options ) {
 
 // Erklaerung / Hilfe
 function leafext_dsgvo_help() {
-	$text = '<h3>' . sprintf(
-		/* translators: %s is Leaflet Map */
-		__( 'GDPR (DSGVO) snippet for %s and its Extensions', 'dsgvo-leaflet-map' ),
-		'Leaflet Map'
-	) . '</h3>';
+	$text = '<h3>' .
+		__( 'GDPR (DSGVO) snippet for Leaflet Map and its Extensions', 'dsgvo-leaflet-map' )
+		 . '</h3>';
+	echo wp_kses_post( $text );
+}
+
+function leafext_dsgvo_help_what() {
+	$text = '<h3>' . __( 'Function of the plugin', 'dsgvo-leaflet-map' ) . '</h3>';
+	$text = $text . '<p>' . sprintf(
+		/* translators: %1$s is leaflet-map, %2$s is the cookie name */
+		__( 'The plugin prevents the shortcode %1$s from being executed. If the user agrees, the cookie %2$s is set and %1$s is executed.', 'dsgvo-leaflet-map' ),
+		'<code>&#091;leaflet-map]</code>',
+		'<code>leafext</code>'
+	) . '</p>';
+	$text = $text . '<p>' .
+	sprintf(
+		/* translators: %s are hrefs. */
+		__(
+			'An example is %1$shere%2$s',
+			'dsgvo-leaflet-map'
+		),
+		'<a href="https://leafext.de/extra/dsgvo-example/">',
+		'</a>'
+	);
+	$text = $text . '.</p>';
 	echo wp_kses_post( $text );
 }
 
@@ -177,6 +197,10 @@ function leafext_dsgvo_ttfp_help() {
 // Draw the menu page itself
 function leafext_dsgvo_do_page() {
 	leafext_dsgvo_help();
+	if ( function_exists( 'leafext_dsgvo_update_admin' ) ) {
+		leafext_dsgvo_update_admin();
+	}
+	leafext_dsgvo_help_what();
 	echo '<h3>';
 	esc_html_e( 'Settings', 'dsgvo-leaflet-map' );
 	echo '</h3>';
@@ -195,6 +219,7 @@ function leafext_dsgvo_do_page() {
 		}
 		echo '</form>';
 	}
+	leafext_dsgvo_short_code_help();
 }
 
 // Suche bestimmten Wert in array im admin interface
