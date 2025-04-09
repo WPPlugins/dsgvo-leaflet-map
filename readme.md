@@ -2,8 +2,8 @@
 
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
-Tested up to: 6.7  
-Stable tag: 2.1  
+Tested up to: 6.8  
+Stable tag: 2.2  
 Requires at least: 6.0  
 Requires PHP: 7.4  
 License: GPLv2 or later  
@@ -45,9 +45,9 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 ## Changelog
 
-###  2.1 / 250215
+###  2.2 / 250316
 
-* aria-label for submit button
+* css corrections
 
 ### Previous
 

@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:       DSGVO snippet for Leaflet Map and its Extensions
- * Description:       DSGVO/GDPR snippet for Leaflet Map and its Extensions
- * Version:           2.1
+ * Description:       Respect the DSGVO / GDPR when you use Leaflet Map and Extensions for Leaflet Map.
+ * Plugin URI:        https://leafext.de/en/
+ * Version:           2.2
  * Requires PHP:      7.4
  * Requires Plugins:  leaflet-map, extensions-leaflet-map
  * Author:            hupe13
@@ -27,15 +28,22 @@ if ( ! function_exists( 'get_plugin_data' ) ) {
 $plugin_data = get_plugin_data( __FILE__, true, false );
 define( 'LEAFEXT_DSGVO_PLUGIN_VERSION', $plugin_data['Version'] );
 
-
 if ( ! function_exists( 'leafext_plugin_active' ) ) {
-	function leafext_plugin_active( $plugin ) {
-		if ( ! ( strpos( implode( ' ', get_option( 'active_plugins', array() ) ), '/' . $plugin . '.php' ) === false &&
-			strpos( implode( ' ', array_keys( get_site_option( 'active_sitewide_plugins', array() ) ) ), '/' . $plugin . '.php' ) === false ) ) {
-			return true;
-		} else {
-			return false;
+	function leafext_plugin_active( $slug ) {
+		$plugins = glob( WP_PLUGIN_DIR . '/*/' . $slug . '.php' );
+		foreach ( $plugins as $plugin ) {
+			if ( is_plugin_active( plugin_basename( $plugin ) ) ) {
+				$dir = dirname( plugin_basename( $plugin ) );
+				if ( $dir === 'leafext-update-github' ) {
+					return true;
+				}
+				if ( $dir !== $slug ) {
+					return 'github';
+				}
+				return true;
+			}
 		}
+		return false;
 	}
 }
 
@@ -51,7 +59,45 @@ if ( leafext_plugin_active( 'extensions-leaflet-map' ) ) {
 	require_once LEAFEXT_DSGVO_PLUGIN_DIR . 'php/shortcode.php';
 }
 
-
 if ( is_admin() ) {
 	include_once LEAFEXT_DSGVO_PLUGIN_DIR . 'admin.php';
 }
+
+// WP < 6.5, ClassicPress
+function leafext_extensions_require() {
+	if ( ! leafext_plugin_active( 'extensions-leaflet-map' ) ) {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+		$message = '<div><p>' . sprintf(
+			/* translators: %s is a link. */
+			esc_html__( 'Please install and activate %1$sExtensions for Leaflet Map%2$s before using DSGVO snippet for Leaflet Map and its Extensions.', 'dsgvo-leaflet-map' ),
+			'<a href="https://wordpress.org/plugins/extensions-leaflet-map/">',
+			'</a>'
+		) . '</p><p><a href="' . esc_html( network_admin_url( 'plugins.php' ) ) . '">' .
+			__( 'Manage plugins', 'dsgvo-leaflet-map' ) . '</a>.</p></div>';
+		$error = new WP_Error(
+			'error',
+			$message,
+			array(
+				'title'    => __( 'Plugin Error', 'dsgvo-leaflet-map' ),
+				'response' => '406',
+			)
+		);
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- it is an WP Error
+		wp_die( $error, '', wp_kses_post( $error->get_error_data() ) );
+	}
+}
+register_activation_hook( __FILE__, 'leafext_extensions_require' );
+
+// Disable activation the other of WP / Github Version
+if ( ! function_exists( 'leafext_disable_dsgvo_activation' ) ) {
+	function leafext_disable_dsgvo_activation( $actions, $plugin_file ) {
+		if ( array_key_exists( 'activate', $actions ) ) {
+			if ( basename( $plugin_file ) === basename( __FILE__ ) ) {
+				$actions['activate'] = wp_strip_all_tags( $actions['activate'] );
+			}
+		}
+		return $actions;
+	}
+}
+add_filter( 'plugin_action_links', 'leafext_disable_dsgvo_activation', 10, 4 );
+
