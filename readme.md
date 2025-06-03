@@ -3,7 +3,7 @@
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
 Tested up to: 6.8  
-Stable tag: 2.3  
+Stable tag: 2.3.1  
 Requires at least: 6.0  
 Requires PHP: 7.4  
 License: GPLv2 or later  
@@ -45,9 +45,9 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 ## Changelog
 
-###  2.3 / 250418
+###  2.3.1
 
-* The form appears for sgpx also now.
+* If the user agrees, the page is reloaded and (this is new) then jumps to this map.
 
 ### Previous
 
