@@ -3,7 +3,7 @@
  * Plugin Name:       DSGVO snippet for Leaflet Map and its Extensions
  * Description:       Respect the DSGVO / GDPR when you use Leaflet Map and Extensions for Leaflet Map.
  * Plugin URI:        https://leafext.de/en/
- * Version:           2.3.1
+ * Version:           2.4
  * Requires PHP:      7.4
  * Requires Plugins:  leaflet-map, extensions-leaflet-map
  * Author:            hupe13
@@ -49,10 +49,12 @@ if ( leafext_plugin_active( 'extensions-leaflet-map' ) ) {
 
 	require_once LEAFEXT_DSGVO_PLUGIN_DIR . 'php/leaflet-map.php';
 	require_once LEAFEXT_DSGVO_PLUGIN_DIR . 'php/shortcode.php';
+	require_once LEAFEXT_DSGVO_PLUGIN_DIR . 'php/time-delete.php';
 }
 
 if ( is_admin() ) {
 	include_once LEAFEXT_DSGVO_PLUGIN_DIR . 'admin.php';
+	include_once LEAFEXT_DSGVO_PLUGIN_DIR . 'admin/help.php';
 }
 
 // WP < 6.5, ClassicPress
