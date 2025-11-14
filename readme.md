@@ -2,10 +2,10 @@
 
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
-Tested up to: 6.8  
-Stable tag: 3.0  
-Requires at least: 6.0  
-Requires PHP: 7.4  
+Tested up to: 6.9  
+Stable tag: 3.1  
+Requires at least: 6.3  
+Requires PHP: 8.1  
 License: GPLv2 or later  
 
 Respect the DSGVO / GDPR when you use Leaflet Map and Extensions for Leaflet Map.
@@ -45,11 +45,11 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 ## Changelog
 
-### 3.0
+### 3.1
 
-* fixed: leafext_plugin_active did not work with network activated plugins
-* The version 2.4 should be 3.0, as there were new shortcodes. That's why this is is 3.0.
-* Dealing with dependency from Extensions Leaflet Map if WP < 6.5
+* Tested with WordPress 6.9
+* PCP V 1.7.0 passed
+* minimum php version 8.1
 
 ### Previous
 
