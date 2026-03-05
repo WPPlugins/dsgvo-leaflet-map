@@ -3,7 +3,7 @@
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
 Tested up to: 6.9  
-Stable tag: 3.2  
+Stable tag: 3.3  
 Requires at least: 6.2  
 Requires PHP: 8.1  
 License: GPLv2 or later  
@@ -45,10 +45,8 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 ## Changelog
 
-### 3.2
-
-* WordPress 6.9.1 enqueue warning fixed
-* admin's special condition removed
+### 3.3
+* fixed wp_nonce_field
 
 ### Previous
 
