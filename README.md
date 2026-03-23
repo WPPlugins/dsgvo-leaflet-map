@@ -2,10 +2,10 @@
 
 Contributors: hupe13  
 Tags: dsgvo, gdpr, leaflet  
-Tested up to: 6.9  
-Stable tag: 3.3  
+Tested up to: 7.0  
+Stable tag: 3.4  
 Requires at least: 6.2  
-Requires PHP: 8.1  
+Requires PHP: 8.2  
 License: GPLv2 or later  
 
 Respect the DSGVO / GDPR when you use Leaflet Map and Extensions for Leaflet Map.
@@ -45,8 +45,10 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 ## Changelog
 
-### 3.3
-* fixed wp_nonce_field
+### 3.4
+* Tested up to WordPress 7.0
+* PHPStan checks - a few issues have been fixed
+* Fixed XSS Vulnerability
 
 ### Previous
 
