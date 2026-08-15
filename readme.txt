@@ -2,8 +2,8 @@
 
 Contributors: hupe13
 Tags: dsgvo, gdpr, leaflet
-Tested up to: 7.0
-Stable tag: 3.5
+Tested up to: 7.1
+Stable tag: 4.0
 Requires at least: 6.2
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -39,14 +39,13 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 == Installation ==
 
 * Install and configure the plugin <a href="https://wordpress.org/plugins/leaflet-map/">Leaflet Map</a>.
-* Install and configure the plugin <a href="https://wordpress.org/plugins/extensions-leaflet-map/">Extensions for Leaflet Map</a>.
 * Then install this plugin.
 * Go to Settings - Leaflet Map - Leaflet Map GDPR and get documentation and settings options.
 
 == Changelog ==
 
-= 260421 / 3.5
+### 260505 / Plugins WordPress Version 4.0
 
-* some improvements to display dsgvo form
+* Removed the dependency on Extensions for Leaflet Map
 
 see <a href="https://github.com/hupe13/dsgvo-leaflet-map-github/blob/main/CHANGELOG.md">Changelog</a>
