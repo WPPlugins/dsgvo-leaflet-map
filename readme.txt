@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: dsgvo, gdpr, leaflet
 Tested up to: 7.1
-Stable tag: 4.1
+Stable tag: 4.1.1
 Requires at least: 6.2
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -56,10 +56,8 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 == Changelog ==
 
-### 261107 / Version 4.1
+### 261111 / Plugins WordPress Version 4.1.1
 
-* Support for WP GPX Maps
-* Support for CartoBlocks for Leaflet
-* new Description
+* Fixed bug if shortcode in backend
 
 see <a href="https://github.com/hupe13/dsgvo-leaflet-map-github/blob/main/CHANGELOG.md">Changelog</a>
