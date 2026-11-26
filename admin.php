@@ -106,7 +106,7 @@ function leafext_dsgvo_form( $field ) {
 			echo ' ';
 			if ( leafext_plugin_active( 'wp-gpx-maps' ) ) {
 				echo '. --- ';
-				esc_html_e( 'This does not work, if you create maps with the GPX Map block.', 'dsgvo-leaflet-map' );
+				esc_html_e( 'This does not work, if you create maps with the GPX Map block and shortcodes on the same page/post.', 'dsgvo-leaflet-map' );
 			}
 			break;
 		case 'okay':
