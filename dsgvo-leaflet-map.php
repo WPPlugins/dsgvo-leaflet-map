@@ -3,7 +3,7 @@
  * Plugin Name:       DSGVO snippet for Leaflet Map and WP GPX Maps
  * Description:       Respect the DSGVO / GDPR when you use Leaflet Map or WP GPX Maps.
  * Plugin URI:        https://leafext.de/en/
- * Version:           4.1.1
+ * Version:           4.2
  * Requires PHP:      8.2
  * Author:            hupe13
  * Author URI:        https://leafext.de/en/

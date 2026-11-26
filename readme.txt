@@ -2,8 +2,8 @@
 
 Contributors: hupe13
 Tags: dsgvo, gdpr, leaflet
-Tested up to: 7.1
-Stable tag: 4.1.1
+Tested up to: 7.2
+Stable tag: 4.2
 Requires at least: 6.2
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -56,8 +56,8 @@ Documentation in <a href="https://leafext.de/doku/dsgvo/">German</a>, <a href="h
 
 == Changelog ==
 
-### 261111 / Plugins WordPress Version 4.1.1
+### 261127 / Plugins WordPress Version 4.2
 
-* Fixed bug if shortcode in backend
+* Tested on WordPress 7.2
 
 see <a href="https://github.com/hupe13/dsgvo-leaflet-map-github/blob/main/CHANGELOG.md">Changelog</a>
